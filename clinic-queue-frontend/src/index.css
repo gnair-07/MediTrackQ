@@ -1,0 +1,420 @@
+﻿@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #1A0335;
+    color: #BFCBCF;
+  }
+
+  .font-display {
+    font-family: "Syne", "Plus Jakarta Sans", sans-serif;
+  }
+
+  .font-editorial {
+    font-family: "Instrument Serif", Georgia, serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", monospace;
+  }
+}
+
+/* Architectural Wireframe Grid Background (Production Portugal inspired) */
+.bg-uv-grid {
+  background-color: #1A0335;
+  background-image:
+    radial-gradient(circle at 82% 14%, rgba(138, 92, 245, 0.22), transparent 42%),
+    radial-gradient(circle at 14% 85%, rgba(77, 29, 128, 0.38), transparent 48%),
+    linear-gradient(to right, rgba(191, 203, 207, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(191, 203, 207, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+/* Elevated Glass Card Surface (#4D1D80 tint) */
+.uv-card {
+  background: linear-gradient(155deg, rgba(77, 29, 128, 0.44) 0%, rgba(26, 3, 53, 0.86) 100%);
+  border: 1px solid rgba(191, 203, 207, 0.16);
+  box-shadow: 0 24px 60px -15px rgba(8, 1, 18, 0.72);
+  backdrop-filter: blur(16px);
+}
+
+.uv-card-interactive {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+.uv-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(138, 92, 245, 0.65);
+  box-shadow: 0 28px 65px -12px rgba(138, 92, 245, 0.22);
+}
+
+/* Masked Editorial Line Reveal */
+@keyframes revealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal-up {
+  animation: revealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ------------------------------------------------------------------
+   SQ Care Kinetic Preloader — Midnight Ultraviolet / Electric Violet
+   ------------------------------------------------------------------ */
+
+.preloader-root {
+  --px: 0;
+  --py: 0;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.preloader-stage-box {
+  width: min(100%, 27rem, 48vh);
+}
+
+.preloader-aura {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: 24rem;
+  height: 24rem;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(138, 92, 245, 0.2) 0%,
+    rgba(138, 92, 245, 0.06) 42%,
+    transparent 70%
+  );
+  filter: blur(6px);
+}
+
+.preloader-cursor {
+  left: var(--mx);
+  top: var(--my);
+  translate: -50% -50%;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.preloader-root.is-pointer .preloader-cursor {
+  opacity: 1;
+}
+
+.preloader-cursor.is-tap {
+  width: 4.25rem;
+  height: 4.25rem;
+  border-color: rgba(138, 92, 245, 0.9);
+  background-color: rgba(138, 92, 245, 0.14);
+}
+
+/* Pointer kineticism */
+.pl-drift-1 {
+  transform: translate3d(calc(var(--px) * 12px), calc(var(--py) * 9px), 0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pl-drift-2 {
+  transform: translate3d(calc(var(--px) * -18px), calc(var(--py) * -12px), 0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pl-drift-3 {
+  transform: translate3d(calc(var(--px) * 22px), calc(var(--py) * -16px), 0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pl-tilt {
+  transform: perspective(1200px) rotateY(calc(var(--px) * 4deg)) rotateX(calc(var(--py) * -4deg));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Magnetic handset */
+.phone-btn {
+  --hx: 0;
+  --hy: 0;
+  transform:
+    perspective(900px)
+    rotateY(calc(var(--hx) * 9deg))
+    rotateX(calc(var(--hy) * -9deg))
+    translate3d(calc(var(--hx) * 4px), calc(var(--hy) * 4px), 0);
+  transition:
+    transform 0.3s ease-out,
+    scale 0.15s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.phone-btn:hover {
+  border-color: rgba(138, 92, 245, 0.7);
+  box-shadow:
+    0 34px 90px -18px rgba(138, 92, 245, 0.6),
+    inset 0 0 0 1px rgba(138, 92, 245, 0.25);
+}
+
+.phone-btn:active {
+  scale: 0.97;
+}
+
+/* Marquee */
+.preloader-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: plMarquee 32s linear infinite;
+}
+
+@keyframes plMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes plScreenScan {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(430%);
+    opacity: 0;
+  }
+}
+
+.animate-screen-scan {
+  animation: plScreenScan 3.6s linear infinite;
+}
+
+@keyframes plCtaBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(138, 92, 245, 0.45);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 7px rgba(138, 92, 245, 0);
+  }
+}
+
+.animate-cta-breathe {
+  animation: plCtaBreathe 2.2s ease-in-out infinite;
+}
+
+@keyframes plTapRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4.2);
+    opacity: 0;
+  }
+}
+
+.animate-tap-ripple {
+  animation: plTapRipple 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes plMintWave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-mint-wave {
+  animation: plMintWave 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes plTokenIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(150px, 130px, 0) scale(0.42) rotate(9deg);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(-2deg);
+  }
+}
+
+.animate-token-in {
+  animation: plTokenIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes plCardScan {
+  0% {
+    transform: translateY(-150%);
+  }
+  100% {
+    transform: translateY(560%);
+  }
+}
+
+.animate-card-scan {
+  animation: plCardScan 3s ease-in-out infinite;
+}
+
+@keyframes plPhonePulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-phone-pulse {
+  animation: plPhonePulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes plSheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.animate-pl-sheen {
+  animation: plSheen 2.2s ease-in-out infinite;
+}
+
+@keyframes plMorphFlash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-morph-flash {
+  animation: plMorphFlash 0.9s ease-out forwards;
+}
+
+/* Retained emblem choreography */
+@keyframes drawMonogram {
+  0% {
+    stroke-dashoffset: 460;
+    opacity: 0.15;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ecgFlow {
+  0% {
+    stroke-dashoffset: 130;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-draw-monogram {
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+  animation: drawMonogram 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ecg-flow {
+  stroke-dasharray: 130;
+  stroke-dashoffset: 130;
+  animation: ecgFlow 0.95s 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinSlow 26s linear infinite;
+}
+
+/* Capability & viewport adaptations */
+@media (hover: none), (pointer: coarse) {
+  .preloader-aura,
+  .preloader-cursor {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .preloader-root,
+  .preloader-root * {
+    cursor: none;
+  }
+}
+
+@media (max-height: 600px) {
+  .preloader-copy {
+    display: none;
+  }
+
+  .preloader-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .preloader-stage-box {
+    width: min(100%, 24rem, 58vh);
+  }
+
+  .preloader-footer-ticker,
+  .preloader-footer-steps {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-root,
+  .preloader-root *,
+  .preloader-root *::before,
+  .preloader-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

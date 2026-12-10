@@ -1,0 +1,38 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies & Build Output
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+*.local
+
+# Go binaries & test artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+clinic-queue-backend/clinic-queue-backend
+clinic-queue-backend/main
+clinic-queue-backend/server
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# IDE & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

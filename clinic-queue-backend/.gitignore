@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Go Backend
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+clinic-queue-backend/clinic-queue-backend
+clinic-queue-backend/main
+clinic-queue-backend/server
+
+# Node / React / Vite Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# IDE & OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
